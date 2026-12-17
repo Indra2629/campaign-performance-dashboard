@@ -1,0 +1,6 @@
+FactCampaignDaily 1380
+DimDate 92
+DimChannel 5
+DimCampaign 3
+PASS | Embedded source matches | Full coverage | No duplicate keys or missing values
+7083695 244607 14641 2034016.90

@@ -1,0 +1,22 @@
+table DimCampaign
+	lineageTag: 76ee886c-fde8-5334-a4ee-bc6dea9e0ba2
+
+	column campaign_id
+		dataType: int64
+		isHidden
+		lineageTag: d0f2fcfd-afef-5de9-9d3f-d3479efcce52
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column campaign
+		dataType: string
+		lineageTag: 13b4d6b0-4759-57ff-97bc-ae1f9271566f
+		summarizeBy: none
+		sourceColumn: campaign
+
+	partition DimCampaign = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(StgCampaignDaily, {"campaign_id", "campaign"}))
+
+	annotation PBI_ResultType = Table
+

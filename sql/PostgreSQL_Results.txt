@@ -1,0 +1,25 @@
+postgres (PostgreSQL) 16.2
+
+Dataset coverage
+row_count | date_count | first_date | last_date | channel_count | campaign_count
+1380 | 92 | 2026-06-01 | 2026-08-31 | 5 | 3
+
+Overall results
+impressions | clicks | signups | spend_inr | ctr_pct | signup_conversion_pct | cost_per_signup_inr
+7083695 | 244607 | 14641 | 2034016.90 | 3.45 | 5.99 | 138.93
+
+All channels
+channel | impressions | clicks | signups | spend_inr | ctr_pct | signup_conversion_pct | cost_per_signup_inr
+Google Search | 1541321 | 67731 | 7325 | 814547.34 | 4.39 | 10.81 | 111.20
+Meta Ads | 2000565 | 120782 | 3342 | 786461.60 | 6.04 | 2.77 | 235.33
+Email | 491415 | 18615 | 2437 | 32945.29 | 3.79 | 13.09 | 13.52
+LinkedIn Ads | 786649 | 14836 | 1102 | 326442.44 | 1.89 | 7.43 | 296.23
+Display Ads | 2263745 | 22643 | 435 | 73620.23 | 1.00 | 1.92 | 169.24
+
+July 2026 and Free Trial
+channel | impressions | clicks | signups | spend_inr | ctr_pct | signup_conversion_pct | cost_per_signup_inr
+Google Search | 175268 | 8024 | 1031 | 94662.98 | 4.58 | 12.85 | 91.82
+Meta Ads | 232763 | 14339 | 464 | 95531.43 | 6.16 | 3.24 | 205.89
+Email | 54321 | 2050 | 293 | 3581.96 | 3.77 | 14.29 | 12.23
+LinkedIn Ads | 87990 | 1677 | 147 | 36760.80 | 1.91 | 8.77 | 250.07
+Display Ads | 249246 | 2528 | 55 | 8303.13 | 1.01 | 2.18 | 150.97

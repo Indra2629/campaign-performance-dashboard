@@ -1,0 +1,12 @@
+relationship 38b1753d-dcec-53d8-900f-9f4cb3afd6b4
+	fromColumn: FactCampaignDaily.date
+	toColumn: DimDate.date
+
+relationship d98a770b-b8cb-5556-846a-d0295d211cde
+	fromColumn: FactCampaignDaily.channel_id
+	toColumn: DimChannel.channel_id
+
+relationship 5147fb2a-0664-5a83-9881-1e547c04c5f9
+	fromColumn: FactCampaignDaily.campaign_id
+	toColumn: DimCampaign.campaign_id
+

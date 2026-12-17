@@ -1,0 +1,22 @@
+table DimChannel
+	lineageTag: fc754839-33d2-55ee-b52d-e888dd696fb4
+
+	column channel_id
+		dataType: int64
+		isHidden
+		lineageTag: c0fbb8f0-3453-5a79-bd56-68d477c9b125
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column channel
+		dataType: string
+		lineageTag: ef192fba-05c7-5c85-946c-6e8879f67544
+		summarizeBy: none
+		sourceColumn: channel
+
+	partition DimChannel = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(StgCampaignDaily, {"channel_id", "channel"}))
+
+	annotation PBI_ResultType = Table
+

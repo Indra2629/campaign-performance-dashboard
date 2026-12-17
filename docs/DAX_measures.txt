@@ -1,0 +1,23 @@
+Total Impressions = SUM(FactCampaignDaily[impressions])
+
+Total Clicks = SUM(FactCampaignDaily[clicks])
+
+Total Signups = SUM(FactCampaignDaily[signups])
+
+Total Spend = SUM(FactCampaignDaily[spend_inr])
+
+Click-Through Rate = DIVIDE([Total Clicks], [Total Impressions])
+
+Click-to-Signup Conversion = DIVIDE([Total Signups], [Total Clicks])
+
+Cost per Signup = DIVIDE([Total Spend], [Total Signups])
+
+7-day average = VAR D = MAX(DimDate[date]) RETURN AVERAGEX(FILTER(ALLSELECTED(DimDate), DimDate[date] <= D && DimDate[date] > D - 7), [Total Signups])
+
+Signup MoM = VAR E = EOMONTH(MAX(DimDate[date]),0) VAR A = CALCULATE([Total Signups], FILTER(ALL(DimDate), DimDate[date] > EOMONTH(E,-1) && DimDate[date] <= E)) VAR B = CALCULATE([Total Signups], FILTER(ALL(DimDate), DimDate[date] > EOMONTH(E,-2) && DimDate[date] <= EOMONTH(E,-1))) RETURN DIVIDE(A-B,B)
+
+Signup share = DIVIDE([Total Signups], CALCULATE([Total Signups], ALLSELECTED(DimChannel)))
+
+Avg per day = DIVIDE([Total Signups], DISTINCTCOUNT(DimDate[date]))
+
+Cost per click = DIVIDE([Total Spend],[Total Clicks])

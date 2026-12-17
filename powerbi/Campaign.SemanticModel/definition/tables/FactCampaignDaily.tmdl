@@ -1,0 +1,109 @@
+table FactCampaignDaily
+	lineageTag: bf19a5fa-aabf-5e63-82db-fb26284a15b3
+
+	measure 'Total Impressions' = SUM(FactCampaignDaily[impressions])
+		formatString: #,##0
+		lineageTag: d9322ded-9c64-50f0-ae4d-ccc4059e401f
+
+	measure 'Total Clicks' = SUM(FactCampaignDaily[clicks])
+		formatString: #,##0
+		lineageTag: 9f7b2831-073f-5cc6-bac8-0b9d37bd753a
+
+	measure 'Total Signups' = SUM(FactCampaignDaily[signups])
+		formatString: #,##0
+		lineageTag: a233beca-e3be-5df7-9481-69650ea71572
+
+	measure 'Total Spend' = SUM(FactCampaignDaily[spend_inr])
+		formatString: "₹"#,##0.00
+		lineageTag: 14c33f3d-4f5c-51a9-b1e4-60f7b972bd51
+
+	measure 'Click-Through Rate' = DIVIDE([Total Clicks], [Total Impressions])
+		formatString: 0.00%
+		lineageTag: fb021635-e9b0-5d88-ada9-0659de8d10c0
+
+	measure 'Click-to-Signup Conversion' = DIVIDE([Total Signups], [Total Clicks])
+		formatString: 0.00%
+		lineageTag: e4789897-b612-523d-9073-d3ff47a11a18
+
+	measure 'Cost per Signup' = DIVIDE([Total Spend], [Total Signups])
+		formatString: "₹"#,##0.00
+		lineageTag: 1a59873b-a23f-5e82-8863-db451d977305
+
+	measure '7-day average' = VAR D = MAX(DimDate[date]) RETURN AVERAGEX(FILTER(ALLSELECTED(DimDate), DimDate[date] <= D && DimDate[date] > D - 7), [Total Signups])
+		formatString: 0.0
+		lineageTag: c637dac7-6606-40a3-a8eb-671b23724cdb
+
+	measure 'Signup MoM' = VAR E = EOMONTH(MAX(DimDate[date]),0) VAR A = CALCULATE([Total Signups], FILTER(ALL(DimDate), DimDate[date] > EOMONTH(E,-1) && DimDate[date] <= E)) VAR B = CALCULATE([Total Signups], FILTER(ALL(DimDate), DimDate[date] > EOMONTH(E,-2) && DimDate[date] <= EOMONTH(E,-1))) RETURN DIVIDE(A-B,B)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 84923cf0-7dbf-4879-89e2-aaa68bc2e90c
+
+	measure 'Signup share' = DIVIDE([Total Signups], CALCULATE([Total Signups], ALLSELECTED(DimChannel)))
+		formatString: 0.0%
+		lineageTag: e401ba11-6434-4e81-ba54-9d5caf17b5fd
+
+	measure 'Avg per day' = DIVIDE([Total Signups], DISTINCTCOUNT(DimDate[date]))
+		formatString: 0.0
+		lineageTag: 3232e138-916f-482a-b054-aa53735db02b
+
+	measure 'Cost per click' = DIVIDE([Total Spend],[Total Clicks])
+		formatString: "₹"0.00
+		lineageTag: acd132f1-d1cb-4367-b817-788ab6048e28
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd MMM yyyy
+		lineageTag: 7b4a2852-7b0f-5df1-beaa-971602d25d7a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel_id
+		dataType: int64
+		isHidden
+		lineageTag: dc5c5e8d-5f0e-5da9-af01-81aa2170b6f6
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column campaign_id
+		dataType: int64
+		isHidden
+		lineageTag: 9afe043c-8ad2-5f2c-8e01-1787b34b3f5b
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column impressions
+		dataType: int64
+		isHidden
+		lineageTag: 7a5f472a-acb4-5465-acb3-abccdf7b4549
+		summarizeBy: none
+		sourceColumn: impressions
+
+	column clicks
+		dataType: int64
+		isHidden
+		lineageTag: 35935ac7-9ab6-579b-9949-04b51cc6df23
+		summarizeBy: none
+		sourceColumn: clicks
+
+	column signups
+		dataType: int64
+		isHidden
+		lineageTag: 08555a2d-eac2-5bb8-a571-b3116a08fc17
+		summarizeBy: none
+		sourceColumn: signups
+
+	column spend_inr
+		dataType: decimal
+		isHidden
+		lineageTag: 49b2e9c0-fbad-5252-917d-169bba3a0437
+		summarizeBy: none
+		sourceColumn: spend_inr
+
+	partition FactCampaignDaily = m
+		mode: import
+		source = Table.SelectColumns(StgCampaignDaily, {"date", "channel_id", "campaign_id", "impressions", "clicks", "signups", "spend_inr"})
+
+	annotation PBI_ResultType = Table
+
